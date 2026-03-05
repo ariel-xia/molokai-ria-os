@@ -5,6 +5,21 @@ import { MsalProvider, useMsal, useIsAuthenticated } from '@azure/msal-react'
 import { PublicClientApplication, AccountInfo, InteractionStatus } from '@azure/msal-browser'
 import { msalConfig, advisorLoginRequest, silentRequest, ADVISOR_ROLE } from './msal-config'
 
+// ─── TEST MODE: Set to true to bypass Entra ID authentication ──────────────────
+const TEST_MODE_ENABLED = true
+
+// Mock advisor for testing
+const MOCK_TEST_ADVISOR: AdvisorProfile = {
+  id: 'test-advisor-001',
+  displayName: 'Sarah Williams',
+  email: 'sarah.williams@molokailia.com',
+  repId: 'REP-12345678',
+  role: 'ADVISOR',
+  firmName: 'Molokai RIA',
+  registrationNumber: 'REP-12345678',
+  photoUrl: 'https://ui-avatars.com/api/?name=Sarah+Williams&background=0A1628&color=C9A84C&size=128',
+}
+
 // Initialize MSAL instance (singleton)
 let msalInstance: PublicClientApplication | null = null
 
@@ -74,12 +89,16 @@ function extractFirmName(account: AccountInfo): string {
 
 function AuthContextProvider({ children }: { children: React.ReactNode }) {
   const { instance, accounts, inProgress } = useMsal()
-  const isAuthenticated = useIsAuthenticated()
+  const isAuthenticatedMsal = useIsAuthenticated()
   const [advisor, setAdvisor] = useState<AdvisorProfile | null>(null)
   const [accessToken, setAccessToken] = useState<string | null>(null)
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(!TEST_MODE_ENABLED)
 
   const getAccessToken = useCallback(async (): Promise<string | null> => {
+    if (TEST_MODE_ENABLED) {
+      return 'mock-token-for-testing'
+    }
+
     const account = accounts[0]
     if (!account) return null
 
@@ -105,6 +124,15 @@ function AuthContextProvider({ children }: { children: React.ReactNode }) {
 
   // Build advisor profile when account changes
   useEffect(() => {
+    // If TEST_MODE is enabled, use mock data
+    if (TEST_MODE_ENABLED) {
+      setAdvisor(MOCK_TEST_ADVISOR)
+      setAccessToken('mock-token-for-testing')
+      setIsLoading(false)
+      return
+    }
+
+    // MSAL authentication flow (commented out during test mode)
     const account = accounts[0]
     if (!account) {
       setAdvisor(null)
@@ -137,6 +165,10 @@ function AuthContextProvider({ children }: { children: React.ReactNode }) {
   }, [accounts, inProgress, getAccessToken])
 
   const login = useCallback(async () => {
+    if (TEST_MODE_ENABLED) {
+      console.log('Test mode: login skipped')
+      return
+    }
     try {
       await instance.loginPopup(advisorLoginRequest)
     } catch (err) {
@@ -145,16 +177,23 @@ function AuthContextProvider({ children }: { children: React.ReactNode }) {
   }, [instance])
 
   const logout = useCallback(() => {
+    if (TEST_MODE_ENABLED) {
+      console.log('Test mode: logout skipped')
+      return
+    }
     instance.logoutPopup({
       postLogoutRedirectUri: '/',
     })
   }, [instance])
 
+  // Determine isAuthenticated state
+  const isAuthenticated = TEST_MODE_ENABLED || isAuthenticatedMsal
+
   return (
     <AuthContext.Provider
       value={{
         isAuthenticated,
-        isLoading: isLoading || inProgress !== InteractionStatus.None,
+        isLoading: isLoading || (TEST_MODE_ENABLED ? false : inProgress !== InteractionStatus.None),
         advisor,
         accessToken,
         login,

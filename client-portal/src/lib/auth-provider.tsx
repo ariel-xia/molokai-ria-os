@@ -35,14 +35,36 @@ export const AuthContext = createContext<AuthContextValue>({
   getToken: async () => null,
 })
 
+// ─── TEST MODE: Set to true to bypass Entra ID authentication ──────────────────
+const TEST_MODE_ENABLED = true
+
+// Mock user for testing
+const MOCK_TEST_USER: MolokaiUser = {
+  id: 'test-client-001',
+  firstName: 'Alex',
+  lastName: 'Johnson',
+  email: 'alex.johnson@example.com',
+  name: 'Alex Johnson',
+  clientId: '',
+  role: 'client'
+}
+
 // ─── Inner Provider (needs useMsal) ──────────────────────────────────────────
 function AuthContextProvider({ children }: { children: ReactNode }) {
   const { instance, accounts } = useMsal()
-  const isAuthenticated = useIsAuthenticated()
+  const isAuthenticatedMsal = useIsAuthenticated()
   const [user, setUser] = useState<MolokaiUser | null>(null)
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(!TEST_MODE_ENABLED)
 
   useEffect(() => {
+    // If TEST_MODE is enabled, skip MSAL and use mock data
+    if (TEST_MODE_ENABLED) {
+      setUser(MOCK_TEST_USER)
+      setIsLoading(false)
+      return
+    }
+
+    // MSAL authentication flow (commented out during test mode)
     // Register event callbacks
     const callbackId = instance.addEventCallback((event: EventMessage) => {
       if (
@@ -82,6 +104,10 @@ function AuthContextProvider({ children }: { children: ReactNode }) {
 
   // Sync user when accounts change
   useEffect(() => {
+    if (TEST_MODE_ENABLED) {
+      return // Skip MSAL sync in test mode
+    }
+
     if (accounts.length > 0 && !user) {
       const activeAccount = instance.getActiveAccount() || accounts[0]
       setUser(extractUserFromAccount(activeAccount))
@@ -93,6 +119,10 @@ function AuthContextProvider({ children }: { children: ReactNode }) {
   }, [accounts, instance, user])
 
   const login = useCallback(async () => {
+    if (TEST_MODE_ENABLED) {
+      console.log('Test mode: login skipped')
+      return
+    }
     try {
       await loginWithRedirect()
     } catch {
@@ -101,15 +131,25 @@ function AuthContextProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const logoutHandler = useCallback(async () => {
+    if (TEST_MODE_ENABLED) {
+      console.log('Test mode: logout skipped')
+      return
+    }
     const account = instance.getActiveAccount() || accounts[0]
     await msalLogout(account)
   }, [instance, accounts])
 
   const getToken = useCallback(async (): Promise<string | null> => {
+    if (TEST_MODE_ENABLED) {
+      return 'mock-token-for-testing'
+    }
     const account = instance.getActiveAccount() || accounts[0]
     if (!account) return null
     return acquireTokenSilent(account)
   }, [instance, accounts])
+
+  // Determine isAuthenticated state
+  const isAuthenticated = TEST_MODE_ENABLED || isAuthenticatedMsal
 
   return (
     <AuthContext.Provider
