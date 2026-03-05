@@ -1,0 +1,209 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom Properties ──────────────────────────────────────────────────────── */
+:root {
+  --sidebar-width: 256px;
+  --sidebar-collapsed: 72px;
+  --header-height: 64px;
+}
+
+/* ── Base Styles ────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-molokai-navy font-body;
+  }
+
+  /* Headings use Plus Jakarta Sans */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+
+  /* Focus styles */
+  :focus-visible {
+    @apply outline-none ring-2 ring-molokai-gold ring-offset-2;
+  }
+}
+
+/* ── Custom Scrollbar ───────────────────────────────────────────────────────── */
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #C9A84C20 transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgba(201, 168, 76, 0.3);
+    border-radius: 9999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(201, 168, 76, 0.5);
+  }
+}
+
+/* ── Molokai Brand Utilities ────────────────────────────────────────────────── */
+@layer components {
+  .molokai-heading {
+    @apply font-heading font-bold text-molokai-navy;
+  }
+
+  .molokai-label {
+    @apply text-xs font-heading font-semibold text-molokai-slate uppercase tracking-wider;
+  }
+
+  .molokai-card {
+    @apply bg-white rounded-xl border border-molokai-border shadow-card;
+  }
+
+  .molokai-gold-accent {
+    @apply bg-gradient-to-r from-molokai-gold to-molokai-gold-light bg-clip-text text-transparent;
+  }
+
+  /* Stat value */
+  .stat-value {
+    @apply font-heading font-bold text-2xl text-molokai-navy;
+  }
+
+  .stat-change-positive {
+    @apply text-molokai-success text-sm font-medium font-body;
+  }
+
+  .stat-change-negative {
+    @apply text-molokai-danger text-sm font-medium font-body;
+  }
+
+  /* Page header */
+  .page-header {
+    @apply px-6 py-5 border-b border-molokai-border bg-white;
+  }
+
+  .page-content {
+    @apply p-6 space-y-6;
+  }
+}
+
+/* ── Chat Animations ────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+}
+
+@keyframes pulseGold {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.25s ease-out forwards;
+}
+
+.animate-typing {
+  animation: typing 1.4s ease-in-out infinite;
+}
+
+.animate-pulse-gold {
+  animation: pulseGold 2s ease-in-out infinite;
+}
+
+/* ── Prose Override for Chat ────────────────────────────────────────────────── */
+.prose table {
+  @apply w-full border-collapse;
+}
+
+.prose table th {
+  @apply bg-molokai-off-white text-left px-3 py-2 text-xs font-heading font-semibold text-molokai-slate uppercase tracking-wider border-b border-molokai-border;
+}
+
+.prose table td {
+  @apply px-3 py-2.5 text-sm font-body text-molokai-navy border-b border-molokai-border/50;
+}
+
+.prose table tr:hover td {
+  @apply bg-molokai-off-white/50;
+}
+
+/* ── Loading skeleton animation ──────────────────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #E2E8F0 25%,
+    #F8F9FC 50%,
+    #E2E8F0 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ── Portfolio table hover ───────────────────────────────────────────────────── */
+.holdings-row:hover td {
+  @apply bg-molokai-off-white/80;
+}
+
+/* ── Goal Progress Bar ───────────────────────────────────────────────────────── */
+.goal-progress-bar {
+  @apply h-2.5 bg-molokai-off-white rounded-full overflow-hidden border border-molokai-border/50;
+}
+
+/* ── Input focus ring ────────────────────────────────────────────────────────── */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+/* ── Recharts tooltip ────────────────────────────────────────────────────────── */
+.recharts-tooltip-wrapper {
+  outline: none !important;
+}
+
+/* ── Print styles ────────────────────────────────────────────────────────────── */
+@media print {
+  .no-print { display: none !important; }
+}

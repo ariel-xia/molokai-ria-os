@@ -1,0 +1,387 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables ─────────────────────────────────────────────────────────── */
+:root {
+  --navy: #0A1628;
+  --navy-800: #0F1E38;
+  --navy-700: #162540;
+  --navy-600: #1E2F50;
+  --navy-500: #2A3F63;
+  --gold: #C9A84C;
+  --gold-light: #DFC06E;
+  --gold-dark: #A8882D;
+  --white: #FFFFFF;
+  --off-white: #F8F9FA;
+  --slate: #64748B;
+  --slate-light: #94A3B8;
+  --slate-dark: #475569;
+
+  /* Severity */
+  --critical: #DC2626;
+  --critical-bg: #FEF2F2;
+  --critical-border: #FECACA;
+  --high: #EA580C;
+  --high-bg: #FFF7ED;
+  --high-border: #FED7AA;
+  --medium: #D97706;
+  --medium-bg: #FFFBEB;
+  --medium-border: #FDE68A;
+  --low: #16A34A;
+  --low-bg: #F0FDF4;
+  --low-border: #BBF7D0;
+}
+
+/* ─── Base Styles ─────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Inter', sans-serif;
+  color: #1E293B;
+  background-color: #F8F9FA;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+}
+
+/* ─── Layout ──────────────────────────────────────────────────────────────── */
+.advisor-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--off-white);
+}
+
+.advisor-sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 240px;
+  background: var(--navy);
+  z-index: 40;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 168, 76, 0.2) transparent;
+}
+
+.advisor-main {
+  margin-left: 240px;
+  flex: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.advisor-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 64px;
+  background: white;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.advisor-content {
+  flex: 1;
+  padding: 24px;
+}
+
+/* ─── Sidebar Styles ──────────────────────────────────────────────────────── */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.65);
+  transition: all 0.15s ease;
+  cursor: pointer;
+  text-decoration: none;
+  margin: 1px 8px;
+}
+
+.nav-item:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-item.active {
+  color: var(--gold);
+  background: rgba(201, 168, 76, 0.1);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+}
+
+.nav-item.active svg {
+  color: var(--gold);
+}
+
+/* ─── Data Tables ─────────────────────────────────────────────────────────── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.data-table thead th {
+  padding: 10px 14px;
+  text-align: left;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--slate);
+  background: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.data-table thead th.sortable {
+  cursor: pointer;
+}
+
+.data-table thead th.sortable:hover {
+  background: #F1F5F9;
+  color: var(--navy);
+}
+
+.data-table tbody tr {
+  border-bottom: 1px solid #F1F5F9;
+  transition: background 0.1s ease;
+}
+
+.data-table tbody tr:hover {
+  background: #F8FAFC;
+}
+
+.data-table tbody tr.selected {
+  background: #EFF6FF;
+}
+
+.data-table tbody td {
+  padding: 12px 14px;
+  color: #1E293B;
+  vertical-align: middle;
+}
+
+/* ─── Card Styles ─────────────────────────────────────────────────────────── */
+.stat-card {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #E2E8F0;
+  padding: 20px 24px;
+  transition: box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  box-shadow: 0 4px 12px rgba(10, 22, 40, 0.08);
+}
+
+.stat-card-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--slate);
+  margin-bottom: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.stat-card-value {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--navy);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  line-height: 1.2;
+}
+
+.stat-card-delta {
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 6px;
+}
+
+/* ─── Approval Cards ──────────────────────────────────────────────────────── */
+.approval-card {
+  background: white;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  overflow: hidden;
+}
+
+.approval-card:hover {
+  border-color: #CBD5E1;
+  box-shadow: 0 2px 8px rgba(10, 22, 40, 0.06);
+}
+
+.approval-card.urgent {
+  border-left: 3px solid var(--critical);
+}
+
+.approval-card.normal {
+  border-left: 3px solid var(--gold);
+}
+
+.approval-card.low {
+  border-left: 3px solid var(--low);
+}
+
+.approval-expand {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.approval-expand.open {
+  max-height: 1000px;
+}
+
+/* ─── Compliance Severity ─────────────────────────────────────────────────── */
+.severity-critical {
+  background: var(--critical-bg);
+  color: var(--critical);
+  border: 1px solid var(--critical-border);
+}
+
+.severity-high {
+  background: var(--high-bg);
+  color: var(--high);
+  border: 1px solid var(--high-border);
+}
+
+.severity-medium {
+  background: var(--medium-bg);
+  color: var(--medium);
+  border: 1px solid var(--medium-border);
+}
+
+.severity-low {
+  background: var(--low-bg);
+  color: var(--low);
+  border: 1px solid var(--low-border);
+}
+
+.severity-dot-critical { background: var(--critical); }
+.severity-dot-high { background: var(--high); }
+.severity-dot-medium { background: var(--medium); }
+.severity-dot-low { background: var(--low); }
+
+/* ─── Flag Row Animation ──────────────────────────────────────────────────── */
+@keyframes flagPulse {
+  0% { background: rgba(220, 38, 38, 0.05); }
+  50% { background: rgba(220, 38, 38, 0.12); }
+  100% { background: rgba(220, 38, 38, 0.05); }
+}
+
+.flag-critical-pulse {
+  animation: flagPulse 2.5s ease infinite;
+}
+
+/* ─── Usage Bar ───────────────────────────────────────────────────────────── */
+.usage-bar {
+  height: 6px;
+  background: #E2E8F0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.usage-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+.usage-bar-fill.safe { background: var(--low); }
+.usage-bar-fill.warning { background: var(--medium); }
+.usage-bar-fill.danger { background: var(--critical); }
+
+/* ─── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* ─── Gold Accent Line ────────────────────────────────────────────────────── */
+.gold-line {
+  width: 32px;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+/* ─── Status Badges ───────────────────────────────────────────────────────── */
+.status-active { background: #D1FAE5; color: #065F46; }
+.status-onboarding { background: #DBEAFE; color: #1E40AF; }
+.status-prospect { background: #F3F4F6; color: #374151; }
+.status-inactive { background: #FEE2E2; color: #991B1B; }
+
+/* ─── Meeting Prep Status ─────────────────────────────────────────────────── */
+.prep-ready { color: var(--low); }
+.prep-in-progress { color: var(--medium); }
+.prep-not-started { color: var(--slate); }
+
+/* ─── Page Transitions ────────────────────────────────────────────────────── */
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-enter {
+  animation: pageIn 0.3s ease;
+}
+
+/* ─── Chart Tooltips ──────────────────────────────────────────────────────── */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  border-radius: 8px !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+}
+
+/* ─── Modal Overlay ───────────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 22, 40, 0.5);
+  backdrop-filter: blur(2px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Skeleton Loading ────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 50%, #F1F5F9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease infinite;
+  border-radius: 4px;
+}
+
+/* ─── Gold Focus Ring ─────────────────────────────────────────────────────── */
+.focus-gold:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.3);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  ring: 0;
+}
