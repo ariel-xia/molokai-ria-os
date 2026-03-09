@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Molokai RIA OS</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="launcher">
+        <div class="launcher-header">
+          <h1>Molokai RIA OS</h1>
+          <p class="subtitle">Select an application to launch</p>
+        </div>
+
+        <div class="app-grid">
+          <div
+            class="app-card"
+            onclick="launchApp('advisor-hub')"
+            role="button"
+            tabindex="0"
+            onkeypress="handleKeyPress(event, 'advisor-hub')"
+          >
+            <div class="app-icon">📊</div>
+            <h3>Advisor Hub</h3>
+            <p>Manage clients, approvals, and compliance</p>
+            <button class="launch-btn">Launch</button>
+          </div>
+
+          <div
+            class="app-card"
+            onclick="launchApp('client-portal')"
+            role="button"
+            tabindex="0"
+            onkeypress="handleKeyPress(event, 'client-portal')"
+          >
+            <div class="app-icon">💼</div>
+            <h3>Client Portal</h3>
+            <p>Access your portfolio and documents</p>
+            <button class="launch-btn">Launch</button>
+          </div>
+        </div>
+
+        <div class="launcher-footer">
+          <p class="version">v0.1.0</p>
+          <p class="info">Updates are installed automatically</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
